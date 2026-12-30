@@ -47,7 +47,9 @@ function draw(e){
   // 4. quote card
   const cx0=54,cw=W-108,pad=44,txtW=cw-pad*2,ws=words(e.ex);let fs=56,lines,lh;
   for(;fs>=34;fs-=2){const f='800 '+fs+'px '+SANS;lines=bal(x,ws,txtW-10,f);lh=fs*1.2;if(lines.length<=3&&lines.length*lh<=200)break}
-  const head=122,tot=lines.length*lh,cardH=34+head+tot+38,cardB=1205,cardT=cardB-cardH;
+  let pl=[],pfs=38,plh=48,pBlock=0;
+  if(e.pr){const pw=words(String(e.pr).replace(/\*/g,'')+' In Jesus\' name, Amen.');pl=bal(x,pw,txtW-10,'italic 700 '+pfs+'px '+SANS);pBlock=34+pl.length*plh+2}
+  const head=122,tot=lines.length*lh,cardH=34+head+tot+38+pBlock,cardB=1205,cardT=cardB-cardH;
   x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=44;x.shadowOffsetY=14;rr(x,cx0,cardT,cw,cardH,54);x.fillStyle='#fff';x.fill();x.restore();
   const ar=46,ax=cx0+pad+ar,ay=cardT+34+ar+2;
   x.save();x.beginPath();x.arc(ax,ay,ar,0,Math.PI*2);x.closePath();x.clip();
@@ -60,6 +62,9 @@ function draw(e){
   x.font='800 '+fs+'px '+SANS;const sp=x.measureText(' ').width,oq=x.measureText('“').width,cq=x.measureText('”').width;
   lines.forEach((ln,i)=>{let px=qx;const y=qy+fs*.92+i*lh;
     ln.ws.forEach((o,k)=>{const first=i===0&&k===0,last=i===lines.length-1&&k===ln.ws.length-1;const t=(first?'“':'')+o.w+(last?'”':'');x.fillStyle=o.h?HL:'#0b0b0b';x.fillText(t,px,y);px+=x.measureText(t).width+sp})});
+  if(pl.length){const dy=qy+tot+16;x.fillStyle='rgba(240,138,36,.55)';x.fillRect(qx,dy,cw-pad*2,2);
+    x.font='italic 700 '+pfs+'px '+SANS;x.textAlign='left';x.fillStyle='#8a2a0a';
+    pl.forEach((ln,i)=>{x.fillText(ln.ws.map(o=>o.w).join(' '),qx,dy+16+pfs+i*plh)})}
   // 5. brand footer
   x.textAlign='center';
   x.fillStyle=GOLD;x.font='900 41px '+SANS;if('letterSpacing' in x)x.letterSpacing='3px';x.fillText(MIN.toUpperCase(),W/2+1,cardB+64);if('letterSpacing' in x)x.letterSpacing='0px';
