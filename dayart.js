@@ -278,13 +278,13 @@ function finish(x,i){
   x.restore();
 }
 function dayArt(i){
-  const n=PIC.length;i=((i%n)+n)%n;loadLogo();loadTpl();
-  const useT=!tplFail,key=i+(logoReady?'L':'')+(tplReady?'T':'')+(tplFail?'F':'');if(cache[key])return cache[key];
+  const ov=window.dayArtOv&&window.dayArtOv(i);const n=PIC.length;i=((i%n)+n)%n;loadLogo();loadTpl();
+  const useT=!tplFail,key=(ov?'O'+ov[0].length+ov[0].charCodeAt(0)+ov[0].charCodeAt(ov[0].length-2)+ov[1]+'|':'')+i+(logoReady?'L':'')+(tplReady?'T':'')+(tplFail?'F':'');if(cache[key])return cache[key];
   const c=document.createElement('canvas');c.width=W;c.height=W;const x=c.getContext('2d');
   if(useT){x.fillStyle=lg(x,[[0,'#7b45c4'],[.6,'#3a1c78'],[1,'#140a38']]);x.fillRect(0,0,W,W);if(tplReady){x.drawImage(tplImg,0,0,W,504);x.drawImage(tplImg,0,tplImg.height-2,tplImg.width,2,0,503,W,90)}}
   else{x.save();x.translate(0,SH[i]);try{SC[i](x)}catch(e){x.fillStyle='#1d3a8a';x.fillRect(0,0,W,W)}x.restore();if(SH[i]<0)x.drawImage(c,0,W+SH[i]-2,W,1,0,W+SH[i]-1,W,-SH[i]+2)}
   // layout first, so people can stand on top of the card
-  const [line,ref]=PIC[i],cut=line.indexOf('. '),A=cut>0?line.slice(0,cut+1):line,B=cut>0?line.slice(cut+2):'';
+  const [line,ref]=ov||PIC[i],cut=line.indexOf('. '),A=cut>0?line.slice(0,cut+1):line,B=cut>0?line.slice(cut+2):'';
   let fs=useT?100:74,la,lb,lh;const MW=W-190;
   for(;fs>=40;fs-=2){x.font='900 '+fs+'px Arial Black, Arial, Helvetica, sans-serif';la=bwrap(x,A,MW);x.font='italic 700 '+Math.round(fs*1.02)+'px Georgia, "Times New Roman", serif';lb=B?bwrap(x,B,MW):[];lh=fs*1.16;if(la.length+lb.length<=5&&(la.length+lb.length)*lh<=(useT?400:330))break}
   const tot=(la.length+lb.length)*lh,cardH=Math.max(tot+104,useT?425:0),cardB=useT?915:905,cardT=cardB-cardH,cx0=48,cw=W-96,padT=(cardH-tot-104)/2;
