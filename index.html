@@ -276,7 +276,7 @@ const DVMON={};
 function dvGet(k){const D=window.DV||{};return D[k]||(k==='02-29'?D['02-28']:null)||null}
 function dvLoad(k){const mm=k.slice(0,2);if(DVMON[mm])return DVMON[mm];return DVMON[mm]=new Promise(r=>{const sc=document.createElement('script');sc.src='d'+mm+'.js?v=1';sc.onload=()=>r(true);sc.onerror=()=>{DVMON[mm]=null;r(false)};document.head.appendChild(sc)})}
 function dvEntry(k){k=k||dvK();const a=dvGet(k);
- if(a)return{key:k,ok:true,t:a[0],ref:a[1],verse:a[2],body:a[3],ex:a[4],pr:a[5],st:a[6],decl:a[7].concat(["In Jesus' name, Amen."]),w:a[8],bk:a[9],ch:a[10]};
+ if(a)return{key:k,ok:true,t:a[0],ref:a[1],verse:a[2],body:a[3],ex:a[4],sp:a[11]||'',pr:a[5],st:a[6],decl:a[7].concat(["In Jesus' name, Amen."]),w:a[8],bk:a[9],ch:a[10]};
  const v=VS[dayIdx()],d=DEVOS[dayIdx()%DEVOS.length],ss=d[3].split('\n\n')[0].match(/[^.!?]+[.!?]+/g)||[d[3]];let ex='';for(const q of ss){if(ex&&(ex+q).length>210)break;ex+=q}
  return{key:k,ok:false,t:d[0],ref:v[1],verse:v[0],body:d[3],ex:ex.trim(),pr:d[4],st:d[5],decl:v[2],w:null,bk:d[1],ch:d[2]}}
 const votd=()=>{const e=dvEntry();return[e.verse,e.ref,e.decl]};
@@ -376,7 +376,7 @@ const DEVOS=[["The Shepherd Who Provides","Psalms",23,"David did not write \"The
 const devo=k=>{const e=dvEntry(k);return[e.t,e.bk,e.ch,e.body,e.pr,e.st]};
 const exPlain=e=>String(e.ex).replace(/\*/g,'');
 const dvDate=k=>{const y=new Date().getFullYear(),m=+k.slice(0,2)-1,d=+k.slice(3,5);return new Date(y,m,d)};
-const dvCard=k=>{const e=dvEntry(k);return{title:e.t,ref:e.ref,ex:e.ex,date:k&&k!==dvK()?dvDate(k):new Date()}};
+const dvCard=k=>{const e=dvEntry(k);return{title:e.t,ref:e.ref,ex:e.ex,pr:e.sp,date:k&&k!==dvK()?dvDate(k):new Date()}};
 function devoText(k){const e=dvEntry(k);return`🌅 Daily Devotion: ${e.t}\n\n“${exPlain(e)}”\n\n📖 ${e.ref} (KJV)\n\n👉 Read the full devotion, prayer and today's step:\n${APPURL}/#/devotional/${e.key}\n\n— Dr David Blessing · Eternityplugged Network`}
 function devoPage(){const hk=(location.hash.split('/')[2]||''),k=/^\d\d-\d\d$/.test(hk)?hk:undefined;
  if(k&&!dvGet(k)){dvLoad(k).then(ok=>{if(ok&&dvGet(k)&&/^#\/devotional/.test(location.hash))route()});return`<div class='card'>⏳ Loading devotion…</div>`}
