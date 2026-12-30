@@ -36,39 +36,41 @@ function draw(e){
   g=x.createRadialGradient(W/2,H*.42,W*.35,W/2,H*.42,W*.95);g.addColorStop(0,'rgba(10,2,0,0)');g.addColorStop(1,'rgba(10,2,0,.6)');x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle=lg(x,[[0,'rgba(15,3,0,0)'],[1,'rgba(15,3,0,.92)']],820,H);x.fillRect(0,820,W,H-820);
   x.fillStyle=lg(x,[[0,'rgba(15,3,0,.55)'],[1,'rgba(15,3,0,0)']],0,170);x.fillRect(0,0,W,170);
-  // 3. header (centred)
-  x.textBaseline='alphabetic';x.textAlign='center';
-  const tag='DAILY DEVOTION  •  '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
-  x.font='800 31px '+SANS;if('letterSpacing' in x)x.letterSpacing='5px';const tw=x.measureText(tag).width;
-  x.fillStyle='#fff';x.fillText(tag,W/2+2,56);
-  x.fillStyle='#f5b53c';x.fillRect(W/2-tw/2,72,tw,3);
-  x.font='700 22px '+SANS;if('letterSpacing' in x)x.letterSpacing='7px';x.fillStyle='rgba(255,240,215,.95)';x.fillText(THEME[d.getMonth()].toUpperCase(),W/2+3,112);
-  if('letterSpacing' in x)x.letterSpacing='0px';
+  // 3. header: right side, clear of the face
+  x.textBaseline='alphabetic';x.textAlign='right';const RX=W-54;
+  const ls=v=>{if('letterSpacing' in x)x.letterSpacing=v};
+  x.font='800 27px '+SANS;ls('6px');x.fillStyle='#f5b53c';x.fillText('DAILY DEVOTION',RX+6,70);ls('0px');
+  x.fillStyle='rgba(245,181,60,.9)';x.fillRect(RX-150,86,150,3);
+  x.font='900 104px '+SANS;x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=14;x.fillText(d.getDate()+' '+MON[d.getMonth()],RX,188);
+  x.font='700 34px '+SANS;ls('9px');x.fillStyle='rgba(255,240,215,.95)';x.fillText(String(d.getFullYear()),RX+9,232);ls('0px');
+  const tws=words(String(e.title||'').replace(/\*/g,'')),tf='italic 800 40px '+SANS,tl=bal(x,tws,360,tf);
+  x.font=tf;x.fillStyle='#ffd27a';tl.slice(0,3).forEach((ln,i)=>{x.fillText(ln.ws.map(o=>o.w).join(' '),RX,292+i*48)});
+  x.shadowBlur=0;x.shadowColor='transparent';x.textAlign='center';
   // 4. quote card
-  const cx0=54,cw=W-108,pad=44,txtW=cw-pad*2,ws=words(e.ex);let fs=56,lines,lh;
-  for(;fs>=34;fs-=2){const f='800 '+fs+'px '+SANS;lines=bal(x,ws,txtW-10,f);lh=fs*1.2;if(lines.length<=3&&lines.length*lh<=200)break}
-  let pl=[],pfs=38,plh=48,pBlock=0;
-  if(e.pr){const pw=words(String(e.pr).replace(/\*/g,'')+' In Jesus\' name, Amen.');pl=bal(x,pw,txtW-10,'italic 700 '+pfs+'px '+SANS);pBlock=34+pl.length*plh+2}
-  const head=122,tot=lines.length*lh,cardH=34+head+tot+38+pBlock,cardB=1205,cardT=cardB-cardH;
+  const cx0=54,cw=W-108,pad=44,txtW=cw-pad*2,ws=words(e.ex);let fs=46,lines,lh;
+  for(;fs>=34;fs-=2){const f='800 '+fs+'px '+SANS;lines=bal(x,ws,txtW-10,f);lh=fs*1.2;if(lines.length<=3&&lines.length*lh<=170)break}
+  let pl=[],pfs=30,plh=38,pBlock=0;
+  if(e.pr){const pw=words(String(e.pr).replace(/\*/g,'')+' In Jesus\' name, Amen.');pl=bal(x,pw,txtW-10,'italic 700 '+pfs+'px '+SANS);pBlock=18+pl.length*plh}
+  const head=104,tot=lines.length*lh,cardH=28+head+tot+26+pBlock,cardB=1252,cardT=cardB-cardH;
   x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=44;x.shadowOffsetY=14;rr(x,cx0,cardT,cw,cardH,54);x.fillStyle='#fff';x.fill();x.restore();
-  const ar=46,ax=cx0+pad+ar,ay=cardT+34+ar+2;
+  const ar=40,ax=cx0+pad+ar,ay=cardT+28+ar+2;
   x.save();x.beginPath();x.arc(ax,ay,ar,0,Math.PI*2);x.closePath();x.clip();
   if(photoOk)x.drawImage(photo,285,225,340,340,ax-ar,ay-ar,ar*2,ar*2);else{x.fillStyle=ORANGE;x.fillRect(ax-ar,ay-ar,ar*2,ar*2)}x.restore();
   x.beginPath();x.arc(ax,ay,ar,0,Math.PI*2);x.lineWidth=4;x.strokeStyle='#f5b53c';x.stroke();
-  const lx=ax+ar+26;x.fillStyle='#f08a24';x.fillRect(lx,ay-30,3,60);
-  x.textAlign='left';const nx=lx+24;x.fillStyle='#0b0b0b';x.font='800 42px '+SANS;x.fillText(NAME,nx,ay-3);
-  x.fillStyle='#5b6470';x.font='600 29px '+SANS;x.fillText(MIN,nx,ay+36);
-  const qx=cx0+pad,qy=cardT+34+head;
+  const lx=ax+ar+26;x.fillStyle='#f08a24';x.fillRect(lx,ay-27,3,54);
+  x.textAlign='left';const nx=lx+24;x.fillStyle='#0b0b0b';x.font='800 38px '+SANS;x.fillText(NAME,nx,ay-3);
+  x.fillStyle='#5b6470';x.font='600 26px '+SANS;x.fillText(MIN,nx,ay+32);
+  const qx=cx0+pad,qy=cardT+28+head;
   x.font='800 '+fs+'px '+SANS;const sp=x.measureText(' ').width,oq=x.measureText('“').width,cq=x.measureText('”').width;
   lines.forEach((ln,i)=>{let px=qx;const y=qy+fs*.92+i*lh;
     ln.ws.forEach((o,k)=>{const first=i===0&&k===0,last=i===lines.length-1&&k===ln.ws.length-1;const t=(first?'“':'')+o.w+(last?'”':'');x.fillStyle=o.h?HL:'#0b0b0b';x.fillText(t,px,y);px+=x.measureText(t).width+sp})});
-  if(pl.length){const dy=qy+tot+16;x.fillStyle='rgba(240,138,36,.55)';x.fillRect(qx,dy,cw-pad*2,2);
+  if(pl.length){const dy=qy+tot+10;x.fillStyle='rgba(240,138,36,.55)';x.fillRect(qx,dy,cw-pad*2,2);
     x.font='italic 700 '+pfs+'px '+SANS;x.textAlign='left';x.fillStyle='#8a2a0a';
-    pl.forEach((ln,i)=>{x.fillText(ln.ws.map(o=>o.w).join(' '),qx,dy+16+pfs+i*plh)})}
+    pl.forEach((ln,i)=>{x.fillText(ln.ws.map(o=>o.w).join(' '),qx,dy+12+pfs+i*plh)})}
   // 5. brand footer
   x.textAlign='center';
-  x.fillStyle=GOLD;x.font='900 41px '+SANS;if('letterSpacing' in x)x.letterSpacing='3px';x.fillText(MIN.toUpperCase(),W/2+1,cardB+64);if('letterSpacing' in x)x.letterSpacing='0px';
-  x.fillStyle='#fff';x.font='600 29px '+SANS;x.fillText('Read the full devotion: '+SITE,W/2,cardB+110);
+  x.fillStyle=GOLD;x.font='900 36px '+SANS;if('letterSpacing' in x)x.letterSpacing='3px';x.fillText(MIN.toUpperCase(),W/2+1,cardB+48);if('letterSpacing' in x)x.letterSpacing='0px';
+  x.fillStyle='#fff';x.font='600 26px '+SANS;x.fillText('Read the full devotion: '+SITE,W/2,cardB+86);
   return c;
 }
 window.devoCardArt=function(e){return Promise.all([waitPhoto(),loadLogo()]).then(()=>draw(e))};
