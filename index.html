@@ -377,7 +377,7 @@ const devo=k=>{const e=dvEntry(k);return[e.t,e.bk,e.ch,e.body,e.pr,e.st]};
 const exPlain=e=>String(e.ex).replace(/\*/g,'');
 const dvDate=k=>{const y=new Date().getFullYear(),m=+k.slice(0,2)-1,d=+k.slice(3,5);return new Date(y,m,d)};
 const dvCard=k=>{const e=dvEntry(k);return{title:e.t,ref:e.ref,ex:e.ex,pr:e.sp,date:k&&k!==dvK()?dvDate(k):new Date()}};
-function devoText(k){const e=dvEntry(k);return`🌅 Daily Devotion: ${e.t}\n\n“${exPlain(e)}”\n\n📖 ${e.ref} (KJV)\n\n👉 Read the full devotion, prayer and today's step:\n${APPURL}/#/devotional/${e.key}\n\n— Dr David Blessing · Eternityplugged Network`}
+function devoText(k){const e=dvEntry(k);return`🔥 Daily Declaration: ${e.t}\n\nSay it out loud:\n${e.decl.map(l=>'✅ '.concat(l)).slice(0,-1).join('\n')}\n\n${e.decl[e.decl.length-1]}\n\n👉 Read more, with today's devotion, prayer and step:\n${APPURL}/#/devotional/${e.key}\n\n— Dr David Blessing · Eternityplugged Network`}
 function devoPage(){const hk=(location.hash.split('/')[2]||''),k=/^\d\d-\d\d$/.test(hk)?hk:undefined;
  if(k&&!dvGet(k)){dvLoad(k).then(ok=>{if(ok&&dvGet(k)&&/^#\/devotional/.test(location.hash))route()});return`<div class='card'>⏳ Loading devotion…</div>`}
  const e=dvEntry(k),dt=k&&k!==dvK()?dvDate(k).toLocaleDateString(undefined,{day:'numeric',month:'long'}):new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
